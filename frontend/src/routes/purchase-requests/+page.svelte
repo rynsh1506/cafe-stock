@@ -174,9 +174,9 @@
       <form
         method="POST"
         action="?/create"
-        class="grid grid-cols-1 items-end gap-3.5 sm:grid-cols-2 lg:grid-cols-5"
+        class="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 xl:grid-cols-12"
       >
-        <div>
+        <div class="xl:col-span-4">
           <label
             for="pr-warehouse"
             class="mb-1.5 block text-[11px] font-bold tracking-wider text-[#5A4537] uppercase"
@@ -189,7 +189,7 @@
             placeholder={dict.selectWarehouse}
           />
         </div>
-        <div>
+        <div class="xl:col-span-4">
           <label
             for="pr-product"
             class="mb-1.5 block text-[11px] font-bold tracking-wider text-[#5A4537] uppercase"
@@ -202,7 +202,7 @@
             placeholder={dict.selectProduct}
           />
         </div>
-        <div>
+        <div class="xl:col-span-1">
           <label
             for="pr-quantity"
             class="mb-1.5 block text-[11px] font-bold tracking-wider text-[#5A4537] uppercase"
@@ -218,7 +218,7 @@
             class="ui-input tabular-nums"
           />
         </div>
-        <div>
+        <div class="xl:col-span-2">
           <label
             for="pr-notes"
             class="mb-1.5 block text-[11px] font-bold tracking-wider text-[#5A4537] uppercase"
@@ -232,9 +232,11 @@
             class="ui-input"
           />
         </div>
-        <button type="submit" class="ui-btn w-full cursor-pointer">
-          {dict.saveDraftPr}
-        </button>
+        <div class="xl:col-span-1">
+          <button type="submit" class="ui-btn w-full cursor-pointer">
+            {dict.saveDraftPr}
+          </button>
+        </div>
       </form>
     </div>
   {/if}

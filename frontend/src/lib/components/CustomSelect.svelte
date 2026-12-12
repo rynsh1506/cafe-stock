@@ -53,12 +53,12 @@
   <!-- Trigger Button -->
   <button
     type="button"
-    class="flex w-full cursor-pointer items-center justify-between rounded-xl border border-[#DDD2C4] bg-white px-3.5 py-2 text-left text-xs font-medium text-[#231712] shadow-xs transition hover:border-[#7A4D33] focus:border-[#7A4D33] focus:ring-2 focus:ring-[#7A4D33]/15 focus:outline-none"
+    class="flex min-h-10.5 w-full cursor-pointer items-center justify-between gap-2 rounded-xl border border-[#DDD2C4] bg-white px-3.5 py-2 text-left text-sm leading-snug font-medium text-[#231712] shadow-xs transition hover:border-[#7A4D33] focus:border-[#7A4D33] focus:ring-2 focus:ring-[#7A4D33]/15 focus:outline-none"
     onclick={() => (isOpen = !isOpen)}
     aria-expanded={isOpen}
   >
     <span
-      class="truncate pr-2 {value === ''
+      class="wrap-break-word pr-1 {value === ''
         ? 'text-[#8C7665]'
         : 'font-semibold text-[#2E1F16]'}"
     >
@@ -82,22 +82,21 @@
   <!-- Roastery Espresso Dropdown Menu -->
   {#if isOpen}
     <div
-      class="absolute top-full left-0 z-50 mt-1.5 max-h-72 w-full min-w-full overflow-y-auto rounded-xl border border-[#EDE4D8] bg-white p-1 shadow-xl transition-all scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+      class="absolute top-full left-0 z-50 mt-1.5 max-h-80 min-w-full w-max max-w-[min(92vw,32rem)] overflow-y-auto rounded-xl border border-[#EDE4D8] bg-white p-1.5 shadow-xl transition-all scrollbar-none [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
     >
       {#each options as opt}
         {@const isSelected = opt.value === value}
         <button
           type="button"
-          class="flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg px-3 py-2 text-left text-xs transition {isSelected
+          class="flex w-full cursor-pointer items-center justify-between gap-3 rounded-lg px-3.5 py-2.5 text-left text-sm leading-snug transition {isSelected
             ? 'bg-[#F5EDE4] font-bold text-[#5A3825]'
             : 'text-[#4A3B32] hover:bg-[#FAF7F2] hover:text-[#231712]'}"
           onclick={() => handleSelect(opt.value)}
-          title={opt.label}
         >
-          <span class="truncate">{opt.label}</span>
+          <span class="wrap-break-word">{opt.label}</span>
           {#if isSelected}
             <svg
-              class="h-3.5 w-3.5 shrink-0 text-[#5A3825]"
+              class="h-4 w-4 shrink-0 text-[#5A3825]"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
