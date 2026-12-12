@@ -538,8 +538,8 @@
       </header>
 
       <!-- Content Outlet -->
-      <main class="flex-1 overflow-y-auto bg-[#FAF7F2] p-4 md:p-8">
-        <div class="mx-auto max-w-360">
+      <main class="flex-1 overflow-y-auto bg-[#FAF7F2] px-4 py-5 md:px-7 md:py-6">
+        <div class="w-full">
           {@render children()}
         </div>
       </main>

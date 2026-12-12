@@ -344,59 +344,59 @@
       >
     </div>
     <div class="overflow-x-auto">
-      <table class="w-full min-w-180 border-collapse text-left text-xs">
+      <table class="w-full min-w-180 border-collapse text-left text-sm">
         <thead>
           <tr
-            class="border-b border-[#EDE4D8] bg-[#FAF7F2] text-[10px] font-bold tracking-wider text-[#8C7665] uppercase whitespace-nowrap"
+            class="border-b border-[#EDE4D8] bg-[#FAF7F2] text-xs font-bold tracking-wider text-[#8C7665] uppercase whitespace-nowrap"
           >
-            <th class="px-5 py-3.5">{dict.poNumber}</th>
-            <th class="px-5 py-3.5">{dict.supplierAndWarehouse}</th>
-            <th class="px-5 py-3.5">{dict.fulfillment}</th>
-            <th class="px-5 py-3.5 text-center">{dict.status}</th>
-            <th class="px-5 py-3.5 text-right">{dict.actions}</th>
+            <th class="px-6 py-4">{dict.poNumber}</th>
+            <th class="px-6 py-4">{dict.supplierAndWarehouse}</th>
+            <th class="px-6 py-4">{dict.fulfillment}</th>
+            <th class="px-6 py-4 text-center">{dict.status}</th>
+            <th class="px-6 py-4 text-right">{dict.actions}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-[#F5EDE4] whitespace-nowrap">
           {#each data.purchaseOrders as po}
             <tr class="transition hover:bg-[#FAF7F2]">
-              <td class="px-5 py-4">
-                <div class="font-mono text-xs font-bold text-[#5A3825]">
+              <td class="px-6 py-4">
+                <div class="font-mono text-sm font-bold text-[#5A3825]">
                   {po.orderNumber}
                 </div>
                 {#if po.purchaseRequestNumber}
-                  <div class="mt-0.5 font-mono text-[10px] text-[#8C7665]">
+                  <div class="mt-0.5 font-mono text-xs text-[#8C7665]">
                     Ref: {po.purchaseRequestNumber}
                   </div>
                 {/if}
               </td>
-              <td class="px-5 py-4">
-                <div class="font-semibold text-[#2E1F16]">
+              <td class="px-6 py-4">
+                <div class="text-sm font-semibold text-[#2E1F16]">
                   {po.supplierName}
                 </div>
-                <div class="text-[11px] text-[#8C7665]">
+                <div class="text-xs text-[#8C7665]">
                   {po.warehouseName}
                 </div>
               </td>
-              <td class="px-5 py-4">
+              <td class="px-6 py-4">
                 {#each po.items as item}
-                  <div class="text-xs text-[#2E1F16] tabular-nums">
+                  <div class="text-sm text-[#2E1F16] tabular-nums">
                     <span>{item.productName}</span>
                     <span class="ml-1.5 font-mono font-bold text-[#5A3825]">
                       {item.receivedQuantity}/{item.orderedQuantity}
                     </span>
-                    <span class="text-[10px] text-[#8C7665]"
+                    <span class="text-xs text-[#8C7665]"
                       >{item.productUnit}</span
                     >
                   </div>
                 {/each}
               </td>
-              <td class="px-5 py-4 text-center">
+              <td class="px-6 py-4 text-center">
                 <span class="ui-badge {statusBadgeClass(po.status)}">
                   <span class="ui-badge-dot {statusDotClass(po.status)}"></span>
                   <span>{po.status}</span>
                 </span>
               </td>
-              <td class="px-5 py-4 text-right">
+              <td class="px-6 py-4 text-right">
                 <div class="flex justify-end gap-1.5">
                   {#if po.status === "DRAFT"}
                     <button
