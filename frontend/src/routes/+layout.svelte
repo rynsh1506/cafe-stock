@@ -539,7 +539,7 @@
 
       <!-- Content Outlet -->
       <main class="flex-1 overflow-y-auto bg-[#FAF7F2] p-4 md:p-8">
-        <div class="mx-auto max-w-7xl">
+        <div class="mx-auto max-w-360">
           {@render children()}
         </div>
       </main>

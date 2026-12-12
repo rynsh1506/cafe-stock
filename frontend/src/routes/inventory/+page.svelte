@@ -211,7 +211,7 @@
       action="/inventory"
       class="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full sm:w-auto"
     >
-      <div class="w-full sm:w-56">
+      <div class="w-full sm:w-auto sm:min-w-72">
         <CustomSelect
           name="warehouseId"
           bind:value={selectedWarehouse}

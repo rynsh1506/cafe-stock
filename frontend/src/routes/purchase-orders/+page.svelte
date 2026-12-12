@@ -214,9 +214,9 @@
         <form
           method="POST"
           action="?/createFromPr"
-          class="grid grid-cols-1 items-end gap-3.5 sm:grid-cols-2 lg:grid-cols-4"
+          class="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 xl:grid-cols-12"
         >
-          <div>
+          <div class="xl:col-span-5">
             <label
               for="po-pr-id"
               class="mb-1.5 block text-[11px] font-bold tracking-wider text-[#5A4537] uppercase"
@@ -229,7 +229,7 @@
               placeholder={`${dict.search}...`}
             />
           </div>
-          <div>
+          <div class="xl:col-span-4">
             <label
               for="po-pr-supplier"
               class="mb-1.5 block text-[11px] font-bold tracking-wider text-[#5A4537] uppercase"
@@ -242,7 +242,7 @@
               placeholder={dict.selectSupplier}
             />
           </div>
-          <div>
+          <div class="xl:col-span-2">
             <label
               for="po-expected-date"
               class="mb-1.5 block text-[11px] font-bold tracking-wider text-[#5A4537] uppercase"
@@ -255,17 +255,19 @@
               class="ui-input"
             />
           </div>
-          <button type="submit" class="ui-btn w-full cursor-pointer">
-            {dict.convertPrToPo}
-          </button>
+          <div class="xl:col-span-1">
+            <button type="submit" class="ui-btn w-full cursor-pointer">
+              {dict.convertPrToPo}
+            </button>
+          </div>
         </form>
       {:else}
         <form
           method="POST"
           action="?/createStandalone"
-          class="grid grid-cols-1 items-end gap-3.5 sm:grid-cols-2 lg:grid-cols-5"
+          class="grid grid-cols-1 items-end gap-4 sm:grid-cols-2 xl:grid-cols-12"
         >
-          <div>
+          <div class="xl:col-span-3">
             <label
               for="po-direct-supplier"
               class="mb-1.5 block text-[11px] font-bold tracking-wider text-[#5A4537] uppercase"
@@ -278,7 +280,7 @@
               placeholder={dict.selectSupplier}
             />
           </div>
-          <div>
+          <div class="xl:col-span-4">
             <label
               for="po-direct-warehouse"
               class="mb-1.5 block text-[11px] font-bold tracking-wider text-[#5A4537] uppercase"
@@ -291,7 +293,7 @@
               placeholder={dict.selectWarehouse}
             />
           </div>
-          <div>
+          <div class="xl:col-span-3">
             <label
               for="po-direct-product"
               class="mb-1.5 block text-[11px] font-bold tracking-wider text-[#5A4537] uppercase"
@@ -304,7 +306,7 @@
               placeholder={dict.selectProduct}
             />
           </div>
-          <div>
+          <div class="xl:col-span-1">
             <label
               for="po-direct-qty"
               class="mb-1.5 block text-[11px] font-bold tracking-wider text-[#5A4537] uppercase"
@@ -320,9 +322,11 @@
               class="ui-input tabular-nums"
             />
           </div>
-          <button type="submit" class="ui-btn w-full cursor-pointer">
-            {dict.savePo}
-          </button>
+          <div class="xl:col-span-1">
+            <button type="submit" class="ui-btn w-full cursor-pointer">
+              {dict.savePo}
+            </button>
+          </div>
         </form>
       {/if}
     </div>

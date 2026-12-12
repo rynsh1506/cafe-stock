@@ -45,7 +45,7 @@
       action="/audit-logs"
       class="flex flex-col sm:flex-row sm:items-center gap-2.5 w-full sm:w-auto"
     >
-      <div class="w-full sm:w-48">
+      <div class="w-full sm:w-auto sm:min-w-60">
         <CustomSelect
           name="entityType"
           bind:value={selectedEntity}
