@@ -254,47 +254,47 @@
         >
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full min-w-[700px] border-collapse text-left text-xs">
+        <table class="w-full min-w-175 border-collapse text-left text-sm">
           <thead>
             <tr
-              class="border-b border-[#EDE4D8] bg-[#FAF7F2] text-[10px] font-bold tracking-wider text-[#8C7665] uppercase whitespace-nowrap"
+              class="border-b border-[#EDE4D8] bg-[#FAF7F2] text-xs font-bold tracking-wider text-[#8C7665] uppercase whitespace-nowrap"
             >
-              <th class="px-5 py-3.5">{dict.warehouse}</th>
-              <th class="px-5 py-3.5">{dict.skuLabel}</th>
-              <th class="px-5 py-3.5">{dict.nameLabel}</th>
-              <th class="px-5 py-3.5 text-right">{dict.minThreshold}</th>
-              <th class="px-5 py-3.5 text-right">{dict.currentStock}</th>
-              <th class="px-5 py-3.5 text-center">{dict.health}</th>
+              <th class="px-6 py-4">{dict.warehouse}</th>
+              <th class="px-6 py-4">{dict.skuLabel}</th>
+              <th class="px-6 py-4">{dict.nameLabel}</th>
+              <th class="px-6 py-4 text-right">{dict.minThreshold}</th>
+              <th class="px-6 py-4 text-right">{dict.currentStock}</th>
+              <th class="px-6 py-4 text-center">{dict.health}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#F5EDE4] whitespace-nowrap">
             {#each data.balances as bal}
               <tr class="transition hover:bg-[#FAF7F2]">
-                <td class="px-5 py-3.5">
-                  <span class="font-mono text-xs font-bold text-[#5A3825]"
+                <td class="px-6 py-4">
+                  <span class="font-mono text-sm font-bold text-[#5A3825]"
                     >{bal.warehouseCode}</span
                   >
-                  <span class="ml-1.5 text-[#6A574A]">{bal.warehouseName}</span>
+                  <span class="ml-1.5 text-sm text-[#6A574A]">{bal.warehouseName}</span>
                 </td>
-                <td class="px-5 py-3.5 font-mono text-xs text-[#6A574A]">
+                <td class="px-6 py-4 font-mono text-sm text-[#6A574A]">
                   {bal.productSku}
                 </td>
-                <td class="px-5 py-3.5 font-semibold text-[#2E1F16]">
+                <td class="px-6 py-4 text-sm font-semibold text-[#2E1F16]">
                   {bal.productName}
                 </td>
                 <td
-                  class="px-5 py-3.5 text-right font-mono text-[#8C7665] tabular-nums"
+                  class="px-6 py-4 text-right font-mono text-sm text-[#8C7665] tabular-nums"
                 >
                   {bal.minStock}
                   {bal.productUnit}
                 </td>
                 <td
-                  class="px-5 py-3.5 text-right font-mono text-xs font-bold text-[#2E1F16] tabular-nums"
+                  class="px-6 py-4 text-right font-mono text-sm font-bold text-[#2E1F16] tabular-nums"
                 >
                   {bal.quantity}
                   {bal.productUnit}
                 </td>
-                <td class="px-5 py-3.5 text-center">
+                <td class="px-6 py-4 text-center">
                   <span
                     class="ui-badge {bal.isLowStock
                       ? 'border-[#FFCDD2] bg-[#FFEBEE] text-[#C62828]'
@@ -331,50 +331,50 @@
         >
       </div>
       <div class="overflow-x-auto">
-        <table class="w-full min-w-[700px] border-collapse text-left text-xs">
+        <table class="w-full min-w-175 border-collapse text-left text-sm">
           <thead>
             <tr
-              class="border-b border-[#EDE4D8] bg-[#FAF7F2] text-[10px] font-bold tracking-wider text-[#8C7665] uppercase whitespace-nowrap"
+              class="border-b border-[#EDE4D8] bg-[#FAF7F2] text-xs font-bold tracking-wider text-[#8C7665] uppercase whitespace-nowrap"
             >
-              <th class="px-5 py-3.5">{dict.product}</th>
-              <th class="px-5 py-3.5">{dict.warehouse}</th>
-              <th class="px-5 py-3.5">{dict.movementType}</th>
-              <th class="px-5 py-3.5 text-right">{dict.delta}</th>
-              <th class="px-5 py-3.5 text-right">{dict.balanceAfter}</th>
-              <th class="px-5 py-3.5 text-right">{dict.timestamp}</th>
+              <th class="px-6 py-4">{dict.product}</th>
+              <th class="px-6 py-4">{dict.warehouse}</th>
+              <th class="px-6 py-4">{dict.movementType}</th>
+              <th class="px-6 py-4 text-right">{dict.delta}</th>
+              <th class="px-6 py-4 text-right">{dict.balanceAfter}</th>
+              <th class="px-6 py-4 text-right">{dict.timestamp}</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-[#F5EDE4] whitespace-nowrap">
             {#each data.movements as mov}
               <tr class="transition hover:bg-[#FAF7F2]">
-                <td class="px-5 py-3.5 font-semibold text-[#2E1F16]">
+                <td class="px-6 py-4 text-sm font-semibold text-[#2E1F16]">
                   {mov.productName}
-                  <span class="ml-1 font-mono text-[10px] text-[#8C7665]"
+                  <span class="ml-1 font-mono text-xs text-[#8C7665]"
                     >({mov.productSku})</span
                   >
                 </td>
                 <td
-                  class="px-5 py-3.5 font-mono text-xs font-bold text-[#5A3825]"
+                  class="px-6 py-4 font-mono text-sm font-bold text-[#5A3825]"
                 >
                   {mov.warehouseCode}
                 </td>
-                <td class="px-5 py-3.5 font-mono text-[11px] text-[#6A574A]">
+                <td class="px-6 py-4 font-mono text-xs text-[#6A574A]">
                   {mov.movementType}
                 </td>
                 <td
-                  class="px-5 py-3.5 text-right font-mono font-bold text-[#1D593B] tabular-nums"
+                  class="px-6 py-4 text-right font-mono text-sm font-bold text-[#1D593B] tabular-nums"
                 >
                   +{mov.quantityChange}
                   {mov.productUnit}
                 </td>
                 <td
-                  class="px-5 py-3.5 text-right font-mono font-semibold text-[#2E1F16] tabular-nums"
+                  class="px-6 py-4 text-right font-mono text-sm font-semibold text-[#2E1F16] tabular-nums"
                 >
                   {mov.balanceAfter}
                   {mov.productUnit}
                 </td>
                 <td
-                  class="px-5 py-3.5 text-right font-mono text-[11px] text-[#8C7665]"
+                  class="px-6 py-4 text-right font-mono text-xs text-[#8C7665]"
                 >
                   {new Date(mov.createdAt).toLocaleString()}
                 </td>

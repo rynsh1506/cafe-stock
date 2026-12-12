@@ -201,35 +201,35 @@
       >
     </div>
     <div class="overflow-x-auto">
-      <table class="w-full min-w-180 border-collapse text-left text-xs">
+      <table class="w-full min-w-180 border-collapse text-left text-sm">
         <thead>
           <tr
-            class="border-b border-[#EDE4D8] bg-[#FAF7F2] text-[10px] font-bold tracking-wider text-[#8C7665] uppercase whitespace-nowrap"
+            class="border-b border-[#EDE4D8] bg-[#FAF7F2] text-xs font-bold tracking-wider text-[#8C7665] uppercase whitespace-nowrap"
           >
-            <th class="px-5 py-3.5">{dict.receiptId}</th>
-            <th class="px-5 py-3.5">{dict.poReference}</th>
-            <th class="px-5 py-3.5">{dict.warehouse}</th>
-            <th class="px-5 py-3.5">{dict.receivedBy}</th>
-            <th class="px-5 py-3.5">{dict.itemsPosted}</th>
-            <th class="px-5 py-3.5 text-right">{dict.timestamp}</th>
+            <th class="px-6 py-4">{dict.receiptId}</th>
+            <th class="px-6 py-4">{dict.poReference}</th>
+            <th class="px-6 py-4">{dict.warehouse}</th>
+            <th class="px-6 py-4">{dict.receivedBy}</th>
+            <th class="px-6 py-4">{dict.itemsPosted}</th>
+            <th class="px-6 py-4 text-right">{dict.timestamp}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-[#F5EDE4] whitespace-nowrap">
           {#each data.goodsReceipts as gr}
             <tr class="transition hover:bg-[#FAF7F2]">
-              <td class="px-5 py-4 font-mono text-xs font-bold text-[#5A3825]">
+              <td class="px-6 py-4 font-mono text-sm font-bold text-[#5A3825]">
                 {gr.receiptNumber}
               </td>
-              <td class="px-5 py-4 font-mono text-xs text-[#6A574A]">
+              <td class="px-6 py-4 font-mono text-sm text-[#6A574A]">
                 {gr.purchaseOrderNumber}
               </td>
-              <td class="px-5 py-4 font-semibold text-[#2E1F16]">
+              <td class="px-6 py-4 text-sm font-semibold text-[#2E1F16]">
                 {gr.warehouseName}
               </td>
-              <td class="px-5 py-4 text-[#6A574A]">{gr.receiverName}</td>
-              <td class="px-5 py-4">
+              <td class="px-6 py-4 text-sm text-[#6A574A]">{gr.receiverName}</td>
+              <td class="px-6 py-4">
                 {#each gr.items as item}
-                  <div class="text-xs text-[#2E1F16] tabular-nums">
+                  <div class="text-sm text-[#2E1F16] tabular-nums">
                     <span class="font-medium">{item.productName}</span>
                     <span class="ml-1.5 font-mono font-bold text-[#1D593B]">
                       +{item.quantityReceived}
@@ -239,7 +239,7 @@
                 {/each}
               </td>
               <td
-                class="px-5 py-4 text-right font-mono text-[11px] text-[#8C7665]"
+                class="px-6 py-4 text-right font-mono text-xs text-[#8C7665]"
               >
                 {new Date(gr.receivedAt).toLocaleString()}
               </td>

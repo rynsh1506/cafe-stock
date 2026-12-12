@@ -253,40 +253,40 @@
       >
     </div>
     <div class="overflow-x-auto">
-      <table class="w-full min-w-180 border-collapse text-left text-xs">
+      <table class="w-full min-w-180 border-collapse text-left text-sm">
         <thead>
           <tr
-            class="border-b border-[#EDE4D8] bg-[#FAF7F2] text-[10px] font-bold tracking-wider text-[#8C7665] uppercase whitespace-nowrap"
+            class="border-b border-[#EDE4D8] bg-[#FAF7F2] text-xs font-bold tracking-wider text-[#8C7665] uppercase whitespace-nowrap"
           >
-            <th class="px-5 py-3.5">{dict.requestId}</th>
-            <th class="px-5 py-3.5">{dict.warehouseAndRequester}</th>
-            <th class="px-5 py-3.5">{dict.requestedItems}</th>
-            <th class="px-5 py-3.5 text-center">{dict.status}</th>
-            <th class="px-5 py-3.5 text-right">{dict.actions}</th>
+            <th class="px-6 py-4">{dict.requestId}</th>
+            <th class="px-6 py-4">{dict.warehouseAndRequester}</th>
+            <th class="px-6 py-4">{dict.requestedItems}</th>
+            <th class="px-6 py-4 text-center">{dict.status}</th>
+            <th class="px-6 py-4 text-right">{dict.actions}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-[#F5EDE4] whitespace-nowrap">
           {#each data.purchaseRequests as pr}
             <tr class="transition hover:bg-[#FAF7F2]">
-              <td class="px-5 py-4">
-                <div class="font-mono text-xs font-bold text-[#5A3825]">
+              <td class="px-6 py-4">
+                <div class="font-mono text-sm font-bold text-[#5A3825]">
                   {pr.requestNumber}
                 </div>
-                <div class="mt-0.5 font-mono text-[10px] text-[#8C7665]">
+                <div class="mt-0.5 font-mono text-xs text-[#8C7665]">
                   {new Date(pr.createdAt).toLocaleDateString()}
                 </div>
               </td>
-              <td class="px-5 py-4">
-                <div class="font-semibold text-[#2E1F16]">
+              <td class="px-6 py-4">
+                <div class="text-sm font-semibold text-[#2E1F16]">
                   {pr.warehouseName}
                 </div>
-                <div class="text-[11px] text-[#8C7665]">
+                <div class="text-xs text-[#8C7665]">
                   {pr.requesterName}
                 </div>
               </td>
-              <td class="px-5 py-4">
+              <td class="px-6 py-4">
                 {#each pr.items as item}
-                  <div class="text-xs text-[#2E1F16] tabular-nums">
+                  <div class="text-sm text-[#2E1F16] tabular-nums">
                     <span class="font-medium">{item.productName}</span>
                     <span class="ml-1.5 font-mono font-bold text-[#5A3825]">
                       {item.quantity}
@@ -295,16 +295,16 @@
                   </div>
                 {/each}
                 {#if pr.notes}
-                  <div class="mt-1 text-[11px] text-[#8C7665]">{pr.notes}</div>
+                  <div class="mt-1 text-xs text-[#8C7665]">{pr.notes}</div>
                 {/if}
               </td>
-              <td class="px-5 py-4 text-center">
+              <td class="px-6 py-4 text-center">
                 <span class="ui-badge {statusBadgeClass(pr.status)}">
                   <span class="ui-badge-dot {statusDotClass(pr.status)}"></span>
                   <span>{pr.status}</span>
                 </span>
               </td>
-              <td class="px-5 py-4 text-right">
+              <td class="px-6 py-4 text-right">
                 <div class="flex justify-end gap-1.5">
                   {#if pr.status === "DRAFT" && data.user.role === "USER"}
                     <button

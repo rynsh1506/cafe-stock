@@ -81,43 +81,43 @@
       >
     </div>
     <div class="overflow-x-auto">
-      <table class="w-full min-w-180 border-collapse text-left text-xs">
+      <table class="w-full min-w-180 border-collapse text-left text-sm">
         <thead>
           <tr
-            class="border-b border-[#EDE4D8] bg-[#FAF7F2] text-[10px] font-bold tracking-wider text-[#8C7665] uppercase whitespace-nowrap"
+            class="border-b border-[#EDE4D8] bg-[#FAF7F2] text-xs font-bold tracking-wider text-[#8C7665] uppercase whitespace-nowrap"
           >
-            <th class="px-5 py-3.5">{dict.action}</th>
-            <th class="px-5 py-3.5">{dict.moduleEntity}</th>
-            <th class="px-5 py-3.5">{dict.summary}</th>
-            <th class="px-5 py-3.5">{dict.operator}</th>
-            <th class="px-5 py-3.5 text-right">{dict.timestamp}</th>
+            <th class="px-6 py-4">{dict.action}</th>
+            <th class="px-6 py-4">{dict.moduleEntity}</th>
+            <th class="px-6 py-4">{dict.summary}</th>
+            <th class="px-6 py-4">{dict.operator}</th>
+            <th class="px-6 py-4 text-right">{dict.timestamp}</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-[#F5EDE4] whitespace-nowrap">
           {#each data.logs as log}
             <tr class="transition hover:bg-[#FAF7F2]">
-              <td class="px-5 py-3.5">
+              <td class="px-6 py-4">
                 <span
-                  class="ui-badge border-[#E0D5C7] bg-[#FAF4ED] text-[#5A3825] text-[10px]"
+                  class="ui-badge border-[#E0D5C7] bg-[#FAF4ED] text-[#5A3825]"
                 >
                   <span class="ui-badge-dot bg-[#5A3825]"></span>
                   <span>{log.action}</span>
                 </span>
               </td>
-              <td class="px-5 py-3.5 font-mono text-[11px] text-[#6A574A]">
+              <td class="px-6 py-4 font-mono text-xs text-[#6A574A]">
                 {log.entityType}
               </td>
-              <td class="px-5 py-3.5 font-medium text-[#2E1F16]">
+              <td class="px-6 py-4 text-sm font-medium text-[#2E1F16]">
                 {log.summary}
               </td>
-              <td class="px-5 py-3.5 text-[#6A574A]">
+              <td class="px-6 py-4 text-sm text-[#6A574A]">
                 {log.actorName}
-                <span class="font-mono text-[10px] text-[#8C7665]"
+                <span class="font-mono text-xs text-[#8C7665]"
                   >({log.actorRole})</span
                 >
               </td>
               <td
-                class="px-5 py-3.5 text-right font-mono text-[11px] text-[#8C7665]"
+                class="px-6 py-4 text-right font-mono text-xs text-[#8C7665]"
               >
                 {new Date(log.createdAt).toLocaleString()}
               </td>
