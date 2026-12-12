@@ -24,6 +24,31 @@
   let selectedPrWarehouse = $state("");
   let selectedPrProduct = $state("");
 
+  interface ConfirmDialogState {
+    title: string;
+    subtitle: string;
+    message: string;
+    warning?: string;
+    action: string;
+    isDanger: boolean;
+    confirmLabel: string;
+    showReasonInput?: boolean;
+    fields: Record<string, string>;
+  }
+
+  let confirmModal = $state<ConfirmDialogState | null>(null);
+  let rejectionReason = $state("");
+
+  function openConfirm(config: ConfirmDialogState): void {
+    rejectionReason = "";
+    confirmModal = config;
+  }
+
+  function closeConfirm(): void {
+    confirmModal = null;
+    rejectionReason = "";
+  }
+
   let statusFilterOptions = $derived([
     { value: "", label: dict.all.toUpperCase() },
     ...["DRAFT", "SUBMITTED", "APPROVED", "REJECTED"].map((s) => ({
@@ -280,44 +305,61 @@
               <td class="px-5 py-4 text-right">
                 <div class="flex justify-end gap-1.5">
                   {#if pr.status === "DRAFT" && data.user.role === "USER"}
-                    <form method="POST" action="?/submit">
-                      <input type="hidden" name="id" value={pr.id} />
-                      <button
-                        type="submit"
-                        class="ui-btn ui-btn-sm cursor-pointer"
-                      >
-                        {dict.submitPr}
-                      </button>
-                    </form>
-                    <form method="POST" action="?/delete">
-                      <input type="hidden" name="id" value={pr.id} />
-                      <button
-                        type="submit"
-                        class="ui-btn-outline ui-btn-sm cursor-pointer text-[#C62828]"
-                      >
-                        {dict.delete}
-                      </button>
-                    </form>
+                    <button
+                      type="button"
+                      onclick={() =>
+                        openConfirm({
+                          title: "Konfirmasi Pengajuan PR",
+                          subtitle: "Pengajuan permintaan pembelian ke Manager",
+                          message: `Ajukan ${pr.requestNumber} (${pr.warehouseName}) untuk ditinjau dan disetujui oleh Approver?`,
+                          warning:
+                            "Catatan: Setelah diajukan (SUBMITTED), dokumen PR tidak dapat diubah lagi.",
+                          action: "?/submit",
+                          isDanger: false,
+                          confirmLabel: `Ya, ${dict.submitPr}`,
+                          fields: { id: pr.id },
+                        })}
+                      class="ui-btn ui-btn-sm cursor-pointer"
+                    >
+                      {dict.submitPr}
+                    </button>
                   {/if}
                   {#if pr.status === "SUBMITTED" && data.user.role === "APPROVER"}
-                    <form method="POST" action="?/approve">
-                      <input type="hidden" name="id" value={pr.id} />
-                      <button
-                        type="submit"
-                        class="ui-btn ui-btn-sm cursor-pointer"
-                      >
-                        {dict.approve}
-                      </button>
-                    </form>
-                    <form method="POST" action="?/reject">
-                      <input type="hidden" name="id" value={pr.id} />
-                      <button
-                        type="submit"
-                        class="ui-btn-outline ui-btn-sm cursor-pointer text-[#C62828]"
-                      >
-                        {dict.reject}
-                      </button>
-                    </form>
+                    <button
+                      type="button"
+                      onclick={() =>
+                        openConfirm({
+                          title: "Konfirmasi Persetujuan PR",
+                          subtitle: "Otorisasi manajerial diperlukan",
+                          message: `Setujui pengajuan ${pr.requestNumber} dari ${pr.requesterName} untuk gudang ${pr.warehouseName}? Setelah disetujui, tim Purchasing dapat menerbitkan Purchase Order (PO) dari PR ini.`,
+                          action: "?/approve",
+                          isDanger: false,
+                          confirmLabel: `Ya, ${dict.approve}`,
+                          fields: { id: pr.id },
+                        })}
+                      class="ui-btn ui-btn-sm cursor-pointer"
+                    >
+                      {dict.approve}
+                    </button>
+                    <button
+                      type="button"
+                      onclick={() =>
+                        openConfirm({
+                          title: "Konfirmasi Penolakan PR",
+                          subtitle: "Tindakan ini bersifat final",
+                          message: `Apakah Anda yakin ingin menolak pengajuan ${pr.requestNumber} dari ${pr.requesterName} (${pr.warehouseName})?`,
+                          warning:
+                            "Peringatan: PR yang ditolak (REJECTED) bersifat permanen dan tidak dapat diajukan ulang.",
+                          action: "?/reject",
+                          isDanger: true,
+                          confirmLabel: `Ya, ${dict.reject}`,
+                          showReasonInput: true,
+                          fields: { id: pr.id },
+                        })}
+                      class="ui-btn-outline ui-btn-sm cursor-pointer text-[#C62828]"
+                    >
+                      {dict.reject}
+                    </button>
                   {/if}
                   {#if pr.status === "APPROVED"}
                     <a href="/purchase-orders" class="ui-btn-outline ui-btn-sm">
@@ -340,3 +382,104 @@
     />
   </div>
 </div>
+
+{#if confirmModal}
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+  >
+    <div
+      class="w-full max-w-md space-y-4 rounded-2xl border border-[#EDE4D8] bg-white p-6 shadow-2xl"
+    >
+      <div class="flex items-center gap-3">
+        <div
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border {confirmModal.isDanger
+            ? 'border-[#F2C2B8] bg-[#FDF2F0] text-[#C62828]'
+            : 'border-[#EDE4D8] bg-[#FAF2EA] text-[#5A3825]'}"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            {#if confirmModal.isDanger}
+              <path
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+              />
+            {:else}
+              <path d="M9 12l2 2 4-4" />
+              <circle cx="12" cy="12" r="10" />
+            {/if}
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-bold text-[#231712]">
+            {confirmModal.title}
+          </h3>
+          <p class="text-xs text-[#7A6453]">
+            {confirmModal.subtitle}
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="space-y-2 rounded-xl border border-[#EDE4D8] bg-[#FAF7F2] p-3 text-xs leading-relaxed text-[#5A4537]"
+      >
+        <p>{confirmModal.message}</p>
+        {#if confirmModal.warning}
+          <p
+            class="rounded-lg border p-2 text-[11px] font-semibold {confirmModal.isDanger
+              ? 'border-[#F5C2C7] bg-[#FFF5F5] text-[#C62828]'
+              : 'border-[#DEC19B] bg-[#F9EFE0] text-[#8A4B14]'}"
+          >
+            {confirmModal.warning}
+          </p>
+        {/if}
+      </div>
+
+      <form method="POST" action={confirmModal.action} class="space-y-4">
+        {#each Object.entries(confirmModal.fields) as [k, v]}
+          <input type="hidden" name={k} value={v} />
+        {/each}
+
+        {#if confirmModal.showReasonInput}
+          <div>
+            <label
+              for="reject-reason-input"
+              class="mb-1.5 block text-[11px] font-bold tracking-wider text-[#5A4537] uppercase"
+            >
+              Alasan Penolakan (Opsional)
+            </label>
+            <input
+              id="reject-reason-input"
+              type="text"
+              name="reason"
+              bind:value={rejectionReason}
+              placeholder="Contoh: Stok di gudang cabang masih mencukupi..."
+              class="ui-input text-xs"
+            />
+          </div>
+        {/if}
+
+        <div class="flex items-center justify-end gap-3 pt-1">
+          <button
+            type="button"
+            onclick={closeConfirm}
+            class="cursor-pointer rounded-xl border border-[#D5C5B5] px-4 py-2 text-xs font-semibold text-[#5A3825] transition hover:bg-[#F5EFE6]"
+          >
+            {dict.cancel}
+          </button>
+          <button
+            type="submit"
+            class="cursor-pointer rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm transition {confirmModal.isDanger
+              ? 'bg-[#C62828] hover:bg-[#A82323]'
+              : 'bg-[#5A3825] hover:bg-[#45281A]'}"
+          >
+            {confirmModal.confirmLabel}
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+{/if}

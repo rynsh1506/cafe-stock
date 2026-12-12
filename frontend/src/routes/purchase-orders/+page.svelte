@@ -28,6 +28,27 @@
   let selectedDirectWarehouseId = $state("");
   let selectedDirectProductId = $state("");
 
+  interface ConfirmDialogState {
+    title: string;
+    subtitle: string;
+    message: string;
+    warning?: string;
+    action: string;
+    isDanger: boolean;
+    confirmLabel: string;
+    fields: Record<string, string>;
+  }
+
+  let confirmModal = $state<ConfirmDialogState | null>(null);
+
+  function openConfirm(config: ConfirmDialogState): void {
+    confirmModal = config;
+  }
+
+  function closeConfirm(): void {
+    confirmModal = null;
+  }
+
   let statusFilterOptions = $derived([
     { value: "", label: dict.all.toUpperCase() },
     ...["DRAFT", "ORDERED", "PARTIALLY_RECEIVED", "RECEIVED", "CANCELLED"].map(
@@ -374,15 +395,22 @@
               <td class="px-5 py-4 text-right">
                 <div class="flex justify-end gap-1.5">
                   {#if po.status === "DRAFT"}
-                    <form method="POST" action="?/markOrdered">
-                      <input type="hidden" name="id" value={po.id} />
-                      <button
-                        type="submit"
-                        class="ui-btn ui-btn-sm cursor-pointer"
-                      >
-                        {dict.markOrdered}
-                      </button>
-                    </form>
+                    <button
+                      type="button"
+                      onclick={() =>
+                        openConfirm({
+                          title: "Konfirmasi Pemesanan PO",
+                          subtitle: "Penerbitan pesanan ke Supplier",
+                          message: `Tandai ${po.orderNumber} ke supplier ${po.supplierName} (${po.warehouseName}) sebagai ORDERED? Setelah dipesan, gudang dapat mulai mencatat penerimaan barang (Goods Receipt).`,
+                          action: "?/markOrdered",
+                          isDanger: false,
+                          confirmLabel: `Ya, ${dict.markOrdered}`,
+                          fields: { id: po.id },
+                        })}
+                      class="ui-btn ui-btn-sm cursor-pointer"
+                    >
+                      {dict.markOrdered}
+                    </button>
                   {/if}
                   {#if po.status === "ORDERED" || po.status === "PARTIALLY_RECEIVED"}
                     <a
@@ -393,15 +421,24 @@
                     </a>
                   {/if}
                   {#if po.status === "DRAFT" || po.status === "ORDERED"}
-                    <form method="POST" action="?/cancel">
-                      <input type="hidden" name="id" value={po.id} />
-                      <button
-                        type="submit"
-                        class="ui-btn-outline ui-btn-sm cursor-pointer text-[#C62828]"
-                      >
-                        {dict.cancel}
-                      </button>
-                    </form>
+                    <button
+                      type="button"
+                      onclick={() =>
+                        openConfirm({
+                          title: "Konfirmasi Pembatalan PO",
+                          subtitle: "Tindakan ini tidak dapat dibatalkan",
+                          message: `Apakah Anda yakin ingin membatalkan Purchase Order ${po.orderNumber} (${po.supplierName})?`,
+                          warning:
+                            "Peringatan: PO yang dibatalkan (CANCELLED) tidak dapat lagi menerima pengiriman barang.",
+                          action: "?/cancel",
+                          isDanger: true,
+                          confirmLabel: `Ya, ${dict.cancel}`,
+                          fields: { id: po.id },
+                        })}
+                      class="ui-btn-outline ui-btn-sm cursor-pointer text-[#C62828]"
+                    >
+                      {dict.cancel}
+                    </button>
                   {/if}
                 </div>
               </td>
@@ -419,3 +456,82 @@
     />
   </div>
 </div>
+
+{#if confirmModal}
+  <div
+    class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
+  >
+    <div
+      class="w-full max-w-md space-y-4 rounded-2xl border border-[#EDE4D8] bg-white p-6 shadow-2xl"
+    >
+      <div class="flex items-center gap-3">
+        <div
+          class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border {confirmModal.isDanger
+            ? 'border-[#F2C2B8] bg-[#FDF2F0] text-[#C62828]'
+            : 'border-[#EDE4D8] bg-[#FAF2EA] text-[#5A3825]'}"
+        >
+          <svg
+            class="h-5 w-5"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            {#if confirmModal.isDanger}
+              <path
+                d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+              />
+            {:else}
+              <path d="M9 12l2 2 4-4" />
+              <circle cx="12" cy="12" r="10" />
+            {/if}
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-serif text-lg font-bold text-[#231712]">
+            {confirmModal.title}
+          </h3>
+          <p class="text-xs text-[#7A6453]">
+            {confirmModal.subtitle}
+          </p>
+        </div>
+      </div>
+
+      <div
+        class="space-y-2 rounded-xl border border-[#EDE4D8] bg-[#FAF7F2] p-3 text-xs leading-relaxed text-[#5A4537]"
+      >
+        <p>{confirmModal.message}</p>
+        {#if confirmModal.warning}
+          <p
+            class="rounded-lg border border-[#F5C2C7] bg-[#FFF5F5] p-2 text-[11px] font-semibold text-[#C62828]"
+          >
+            {confirmModal.warning}
+          </p>
+        {/if}
+      </div>
+
+      <div class="flex items-center justify-end gap-3 pt-2">
+        <button
+          type="button"
+          onclick={closeConfirm}
+          class="cursor-pointer rounded-xl border border-[#D5C5B5] px-4 py-2 text-xs font-semibold text-[#5A3825] transition hover:bg-[#F5EFE6]"
+        >
+          {dict.cancel}
+        </button>
+        <form method="POST" action={confirmModal.action}>
+          {#each Object.entries(confirmModal.fields) as [k, v]}
+            <input type="hidden" name={k} value={v} />
+          {/each}
+          <button
+            type="submit"
+            class="cursor-pointer rounded-xl px-4 py-2 text-xs font-bold text-white shadow-sm transition {confirmModal.isDanger
+              ? 'bg-[#C62828] hover:bg-[#A82323]'
+              : 'bg-[#5A3825] hover:bg-[#45281A]'}"
+          >
+            {confirmModal.confirmLabel}
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+{/if}
